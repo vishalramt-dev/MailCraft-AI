@@ -179,6 +179,8 @@ class Chain:
 
             23. Keep the email professional, natural and conversational.
             STRICT FACTUAL ACCURACY:
+             - Never say the portfolio matches the exact or full stack if any required skill is missing.
+            - Listing a tool such as Git does not prove code quality, testing or database design.
             - Use only features explicitly mentioned in the retrieved portfolio project descriptions.
             - Do not infer features or industry expertise from technologies alone.
             - Do not claim a project meets a requirement unless its description shows it., CRUD operations, authentication guarantees, regulatory compliance, or banking expertise from technologies alone.
@@ -251,6 +253,8 @@ class Chain:
             - Penalize unsupported technologies and experience claims.
             - Penalize invented employee availability and contact details.
             - Do not reward fabricated information.
+             - Give factual_accuracy 5 or less if the email claims a full skill match while skills are missing,
+              or describes work the project description does not mention.
 
             FEEDBACK RULES:
 
