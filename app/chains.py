@@ -180,7 +180,8 @@ class Chain:
             23. Keep the email professional, natural and conversational.
             STRICT FACTUAL ACCURACY:
             - Use only features explicitly mentioned in the retrieved portfolio project descriptions.
-            - Do not infer customer features, CRUD operations, authentication guarantees, regulatory compliance, or banking expertise from technologies alone.
+            - Do not infer features or industry expertise from technologies alone.
+            - Do not claim a project meets a requirement unless its description shows it., CRUD operations, authentication guarantees, regulatory compliance, or banking expertise from technologies alone.
             - Do not claim that projects support banking requirements unless explicitly demonstrated.
             - Do not describe a project as secure, scalable, or production-ready without evidence.
             - When project details are limited, describe only the project name and its listed technologies.
@@ -228,7 +229,7 @@ class Chain:
             Evaluate the email using these five criteria:
 
             1. Relevance (0-10):
-            Does AtliQ offer services relevant to the job?
+            Does {sender_company} offer services relevant to the job?
 
             2. Personalization (0-10):
             Is the email specific to the target company?
