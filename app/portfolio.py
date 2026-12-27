@@ -129,6 +129,8 @@ class Portfolio:
 
     def load_portfolio(self):
 
+        new_ids = []
+
         for _, row in self.data.iterrows():
 
             document = f"""
@@ -145,6 +147,7 @@ class Portfolio:
                     f"{self.collection.name}_{row['project']}"
                 )
             )
+            new_ids.append(project_id)
 
             self.collection.upsert(
                 ids=[project_id],
@@ -158,6 +161,11 @@ class Portfolio:
                     "links": str(row["links"])
                 }]
             )
+
+        # Delete projects that are no longer in the CSV
+        old_ids = set(self.collection.get()["ids"]) - set(new_ids)
+        if old_ids:
+            self.collection.delete(ids=list(old_ids))
 
     def query_links(self, job):
 
