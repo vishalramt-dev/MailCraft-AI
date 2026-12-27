@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+vectorstore/
+company_portfolios/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.streamlit/secrets.toml
