@@ -129,11 +129,17 @@ def evaluate_generated_email(state: EmailState):
         state["company_name"],
     )
 
-    approved = evaluation["total_score"] >= 35
+    keys = ["relevance", "personalization", "factual_accuracy",
+            "conciseness", "professional_tone"]
+    
+    evaluation["total_score"] = sum(int(evaluation.get(k, 0)) for k in keys)
+
+    approved = (evaluation["total_score"] >= 35
+                and int(evaluation.get("factual_accuracy", 0)) >= 8)
 
     return {
         "evaluation": evaluation,
-        "feedback": evaluation["suggestions"],
+        "feedback": evaluation.get("suggestions", []),
         "approved": approved,
         "retry_count": state["retry_count"] + 1
     }
