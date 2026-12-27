@@ -208,6 +208,10 @@ def show_results(result):
         if not result.get("email"):
             st.warning("No email was returned. Try generating again.")
         else:
+            # Warn when the draft failed the quality checks
+            if not result.get("approved"):
+                st.warning("This draft did not pass the quality checks. "
+                           "Verify every claim before sending.")
             email = st.text_area("Edit before sending", height=380,
                                  key="email_editor")
             st.caption(f"{len(email.split())} words")
@@ -223,6 +227,11 @@ def show_results(result):
                 if evaluation.get("total_score") is not None:
                     st.metric("Score of the generated draft",
                               f"{evaluation['total_score']}/50")
+                # Show each of the five scores
+                for key in ("relevance", "personalization", "factual_accuracy",
+                            "conciseness", "professional_tone"):
+                    label = key.replace("_", " ").title()
+                    st.write(f"{label}: {evaluation.get(key, 0)}/10")
                 suggestions = evaluation.get("suggestions") or []
                 if isinstance(suggestions, str):
                     suggestions = [suggestions]
@@ -245,6 +254,16 @@ def show_results(result):
             ), unsafe_allow_html=True)
         else:
             st.info("No skills were found in this posting.")
+        # Compare job skills with the technologies of the selected projects
+        if skills:
+            tech = {t.strip().lower()
+                    for p in result.get("retrieved_projects") or []
+                    if isinstance(p, dict)
+                    for t in str(p.get("techstack", "")).split(",")}
+            matched = [str(s) for s in skills if str(s).strip().lower() in tech]
+            missing = [str(s) for s in skills if str(s) not in matched]
+            st.write("✅ Matched: " + (", ".join(matched) or "None"))
+            st.write("❌ Not found: " + (", ".join(missing) or "None"))
         with st.expander("Full job description"):
             st.write(job.get("description") or "Not available")
 
